@@ -1,0 +1,396 @@
+/* ==========================================
+   CHAT ESTILO WHATSAPP – VERSÃO GRANDONA
+   ========================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #020617 0, #020617 40%, #000 100%);
+  height: 100vh;
+  /* deixa o chat centralizado, mas ocupando quase tudo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CONTAINER PRINCIPAL – MAIS LARGO E ALTO */
+.chat-wrapper {
+  width: 100%;
+  max-width: 980px;        /* 🔥 bem mais largo no desktop */
+  height: 95vh;            /* quase a tela toda */
+  max-height: 900px;
+  background: #111b21;
+  border-radius: 28px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.8);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* truque pra deixar tudo “grandão” em tela grande */
+  font-size: 18px;
+}
+
+/* =======================
+   CABEÇALHO (TOPO)
+   ======================= */
+.chat-header {
+  height: 96px;            /* 🔥 mais alto */
+  padding: 18px 26px;
+  background: #202c33;
+  border-bottom: 1px solid #202c33;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* avatar do bot */
+.chat-header-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-header-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chat-header-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.chat-header-title {
+  font-size: 22px;         /* 🔥 título bem grande */
+  font-weight: 600;
+  color: #e9edef;
+}
+
+.chat-header-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: #8696a0;
+  margin-top: 4px;
+}
+
+/* status online animado */
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #25d366;
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+  animation: pulseOnline 1.4s infinite;
+}
+
+@keyframes pulseOnline {
+  0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+  70%  { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* lado direito: usuário */
+.chat-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-header-user-info {
+  text-align: right;
+}
+
+.chat-header-user-name {
+  font-size: 16px;
+  color: #e9edef;
+}
+
+.chat-header-user-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #202c33;
+}
+
+.chat-header-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =======================
+   CORPO DO CHAT
+   ======================= */
+.chat-body {
+  flex: 1;
+  padding: 24px 28px 20px;     /* 🔥 mais espaçado */
+  background-color: #0b141a;
+  background-image: url('fundo.png');
+  background-size: 40%;
+  background-repeat: repeat;
+  background-position: center;
+  overflow-y: auto;
+}
+
+/* scroll */
+.chat-body::-webkit-scrollbar {
+  width: 8px;
+}
+.chat-body::-webkit-scrollbar-thumb {
+  background: rgba(134,150,160,0.8);
+  border-radius: 10px;
+}
+
+/* DATA (Hoje) */
+.chat-date {
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: #8696a0;
+}
+
+.chat-date span {
+  background: #202c33;
+  padding: 6px 10px;
+  border-radius: 98px;
+}
+
+/* =======================
+   MENSAGENS
+   ======================= */
+.chat-message {
+  width: 100%;
+  display: flex;
+  margin-bottom: 14px;
+}
+
+.chat-message.bot {
+  justify-content: flex-start;
+}
+
+.chat-message.me {
+  justify-content: flex-end;
+}
+
+/* bolha bem grande, quase largura toda */
+.chat-message-bubble {
+  max-width: 90%;               /* 🔥 mais larga */
+  background: #202c33;
+  color: #e9edef;
+  padding: 14px 16px 10px;
+  border-radius: 16px;
+  font-size: 19px;              /* 🔥 TEXTO GRANDE MESMO */
+  line-height: 1.7;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.4);
+  position: relative;
+}
+
+.chat-message.bot .chat-message-bubble {
+  border-top-left-radius: 4px;
+}
+
+.chat-message.me .chat-message-bubble {
+  background: #005c4b;
+  border-top-right-radius: 4px;
+}
+
+.chat-message-content {
+  white-space: pre-line;
+}
+
+/* rodapé da bolha: hora + checks */
+.chat-message-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+/* hora */
+.chat-message-time {
+  font-size: 13px;
+  color: #c3c7ca;
+}
+
+/* ✔✔ */
+.msg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.check {
+  font-size: 13px;
+  opacity: 0;
+  transform: translateX(-4px);
+  animation: checkIn 0.8s forwards;
+}
+
+.check-2 {
+  animation-delay: .25s;
+}
+
+@keyframes checkIn {
+  0%   { opacity: 0; transform: translateX(-4px); }
+  100% { opacity: .7; transform: translateX(0); }
+}
+
+/* enviado (cinza) x lido (azul) */
+.chat-message.me.sent  .check { color: #8696a0; }
+.chat-message.me.read  .check { color: #53bdeb; opacity: 1; }
+
+/* =======================
+   "DIGITANDO..."
+   ======================= */
+.typing-container {
+  display: none;
+}
+
+.typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 18px;
+}
+
+.typing-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #8696a0;
+  animation: bounce 1.1s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: .15s; }
+.typing-dots span:nth-child(3) { animation-delay: .30s; }
+
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .5; }
+  30%           { transform: translateY(-4px); opacity: 1; }
+}
+
+/* =======================
+   RODAPÉ / INPUT
+   ======================= */
+.chat-footer {
+  padding: 14px 20px;
+  background: #202c33;
+  border-top: 1px solid #202c33;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.chat-input-wrapper {
+  flex: 1;
+  background: #2a3942;
+  border-radius: 28px;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #e9edef;
+  font-size: 19px;              /* 🔥 input bem grande */
+}
+
+.chat-input::placeholder {
+  color: #8696a0;
+}
+
+.chat-input:focus {
+  outline: none;
+}
+
+.chat-icon-btn {
+  border: none;
+  background: transparent;
+  color: #8696a0;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* botão enviar/mic */
+.chat-send-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: #00a884;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.send-icon {
+  width: 26px;
+  height: 26px;
+  fill: #e9edef;
+}
+
+/* por padrão: só microfone */
+.icon-send { display: none; }
+.icon-mic  { display: block; }
+
+/* quando tem texto, a classe .has-text vem do JS */
+.chat-wrapper.has-text .icon-send { display: block; }
+.chat-wrapper.has-text .icon-mic  { display: none; }
+
+/* =======================
+   RESPONSIVO (CELULAR)
+   ======================= */
+@media (max-width: 900px) {
+  body {
+    height: 100vh;
+  }
+
+  .chat-wrapper {
+    max-width: 100%;
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;          /* ocupa a tela toda no mobile */
+    box-shadow: none;
+  }
+
+  .chat-body {
+    padding: 18px 10px 12px;
+  }
+
+  .chat-header {
+    padding-inline: 14px;
+  }
+}
